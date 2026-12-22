@@ -16,7 +16,7 @@ def form_view(request):
                       )
             mf.save()
             return JsonResponse({'message' : 'success'})
-        return render (request,'menu_items.html',{'form': form})
+        return JsonResponse({'errors' : form.errors}, status=400)
     
     
     form = MenuForm()

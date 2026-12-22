@@ -42,6 +42,10 @@
                     alert('Success!');
                     form.reset()
                     }
+                    else {
+                    const errors = Object.entries(data.errors).map(([field, messages]) => `${field}: ${messages.join(' ')}`);
+                    alert(errors.join('\n'));
+                    }
                     });
                     
 
